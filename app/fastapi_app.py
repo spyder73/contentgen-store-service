@@ -67,6 +67,8 @@ from .schemas import (
     ChatThreadPatch,
     TELEGRAM_ID,
     TelegramRecipientIn,
+    StyleNoteIn,
+    StyleNoteOut,
     TelegramRecipientOut,
     ChatThreadSummary,
     PlaybookIn,
@@ -81,6 +83,8 @@ from .schemas import (
     RoutinePatch,
     RoutineSpendAdd,
     RoutineSpendReserve,
+    SceneReviewIn,
+    SceneReviewOut,
     SceneStyleExampleIn,
     SceneStyleExampleOut,
     SceneVideoIn,
@@ -137,7 +141,9 @@ from .stores import (
     user_settings,
     routines,
     telegram_recipients,
+    scene_reviews,
     scene_style_examples,
+    style_notes,
     scene_videos,
     video_analyses,
     users,
@@ -1775,6 +1781,48 @@ def create_fastapi_app() -> FastAPI:
         limit: int = Query(default=20, ge=1, le=20),
     ) -> Any:
         return await scene_style_examples.list_for_style(session, _path_user(request, user_id), style_id, limit)
+
+    # ── style notes and kept scene reviews (0058) ───────────────────────────
+
+    @app.get("/v1/users/{user_id}/style-notes", response_model=list[StyleNoteOut])
+    async def list_style_notes_handler(
+        user_id: str, request: Request, session: SessionDep, style_id: str = Query(min_length=1, max_length=64)
+    ) -> Any:
+        return await style_notes.list_for_style(session, _path_user(request, user_id), style_id)
+
+    @app.post("/v1/users/{user_id}/style-notes", response_model=StyleNoteOut, status_code=201)
+    async def add_style_note_handler(user_id: str, payload: StyleNoteIn, request: Request, session: SessionDep) -> Any:
+        try:
+            return await style_notes.add(session, _path_user(request, user_id), payload)
+        except chat.ChatError as exc:
+            raise _chat_error(exc)
+
+    @app.delete("/v1/users/{user_id}/style-notes/{note_id}", status_code=204)
+    async def delete_style_note_handler(user_id: str, note_id: str, request: Request, session: SessionDep) -> Response:
+        if not await style_notes.delete_one(session, _path_user(request, user_id), note_id):
+            raise HTTPException(status_code=404, detail="style_note_not_found")
+        return Response(status_code=204)
+
+    @app.get("/v1/users/{user_id}/scene-videos/{video_id}/reviews", response_model=list[SceneReviewOut])
+    async def list_scene_reviews_handler(user_id: str, video_id: str, request: Request, session: SessionDep) -> Any:
+        try:
+            return await scene_reviews.list_for_video(session, _path_user(request, user_id), video_id)
+        except scene_videos.SceneVideoError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.detail)
+
+    @app.post("/v1/users/{user_id}/scene-videos/{video_id}/reviews", response_model=SceneReviewOut, status_code=201)
+    async def keep_scene_review_handler(
+        user_id: str, video_id: str, payload: SceneReviewIn, request: Request, response: Response, session: SessionDep
+    ) -> Any:
+        try:
+            row, new = await scene_reviews.keep(session, _path_user(request, user_id), video_id, payload)
+        except scene_videos.SceneVideoError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.detail)
+        except chat.ChatError as exc:
+            raise _chat_error(exc)
+        if not new:
+            response.status_code = 200
+        return row
 
     # ── routines ─────────────────────────────────────────────────────────────
     #
