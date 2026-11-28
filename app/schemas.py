@@ -1871,3 +1871,55 @@ class SceneStyleExampleOut(BaseModel):
     plan: dict[str, Any]
     created_at: datetime
     updated_at: datetime
+
+
+STYLE_NOTE_LIMIT = 15
+SCENE_REVIEW_LIMIT = 3
+
+
+class StyleNoteIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    style_id: str = Field(min_length=1, max_length=64)
+    text: str = Field(min_length=1, max_length=200)
+
+
+class StyleNoteOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    style_id: str
+    text: str
+    created_at: datetime
+
+
+class SceneFinding(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    start: float = Field(ge=0)
+    end: float = Field(ge=0)
+    item: str = Field(min_length=1, max_length=40)
+    severity: Literal["must", "should"]
+    what: str = Field(min_length=1, max_length=300)
+    fix: str = Field(default="", max_length=300)
+
+
+class SceneReviewIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    media_id: str = Field(min_length=1, max_length=64)
+    verdict: Literal["ready", "fix"]
+    findings: list[SceneFinding] = Field(default_factory=list, max_length=10)
+    summary: str = Field(default="", max_length=300)
+
+
+class SceneReviewOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    video_id: str
+    media_id: str
+    verdict: str
+    findings: list[SceneFinding]
+    summary: str
+    created_at: datetime

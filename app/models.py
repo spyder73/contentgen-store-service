@@ -1345,6 +1345,51 @@ class SceneStyleExample(Base):
     __table_args__ = (Index("ix_scene_style_examples_user_style_updated", "user_id", "style_id", "updated_at"),)
 
 
+class StyleNote(Base):
+    """A short taste note on a scene style (migration 0058); at most 15 per (user, style), enforced by the store."""
+
+    __tablename__ = "style_notes"
+
+    id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True)
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    style_id: Mapped[str] = mapped_column(Text, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_now, server_default=func.now()
+    )
+
+    __table_args__ = (Index("ix_style_notes_user_style", "user_id", "style_id"),)
+
+
+class SceneReview(Base):
+    """A kept review of one render of a scene video (migration 0058); at most 3 per video, one per render."""
+
+    __tablename__ = "scene_reviews"
+
+    id: Mapped[str] = mapped_column(UUID(as_uuid=False), primary_key=True)
+    user_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    video_id: Mapped[str] = mapped_column(
+        UUID(as_uuid=False), ForeignKey("scene_videos.id", ondelete="CASCADE"), nullable=False
+    )
+    media_id: Mapped[str] = mapped_column(Text, nullable=False)
+    verdict: Mapped[str] = mapped_column(Text, nullable=False)
+    findings: Mapped[list] = mapped_column(JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb"))
+    summary: Mapped[str] = mapped_column(Text, nullable=False, default="", server_default="")
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=_now, server_default=func.now()
+    )
+
+    # Mirrors 0058.
+    __table_args__ = (
+        CheckConstraint("verdict IN ('ready', 'fix')", name="ck_scene_reviews_verdict"),
+        UniqueConstraint("video_id", "media_id", name="uq_scene_reviews_video_media"),
+    )
+
+
 class RoutineSpendDay(Base):
     """What a user's routines have spent on one local day (migration 0050); the daily budget's counter."""
 
