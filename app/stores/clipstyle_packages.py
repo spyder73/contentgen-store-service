@@ -35,13 +35,16 @@ MAX_VALIDATION_REPORT_BYTES = 2 * 1024 * 1024
 # Mirrors remotion/src/validator/package-files.ts `PACKAGE_PATH_PATTERN` and
 # modal_bridge/validator_types.py `MAX_FILES`/`MAX_FILE_BYTES`/`MAX_TOTAL_BYTES`. Enforced here too
 # (not only by the runner's check_files) so a bad path or an oversized package is refused at write
-# time (400) instead of only after a full validation round trip (M2).
+# time (400) instead of only after a full validation round trip (M2). Draw-first (contract C1): guide
+# pages, shot files and object folders `assets/<name>/`, up to 96 files.
 PACKAGE_PATH_PATTERN = re.compile(
     r"(?:manifest\.ts|schema\.ts|Template\.tsx|validate\.ts|writing-guide\.md|settings\.ts|settings\.json"
     r"|fixtures/(?!constructor\.json\Z)[a-z0-9][a-z0-9-]{0,63}\.json"
-    r"|components/[A-Z][A-Za-z0-9]{0,63}\.tsx|lib/[a-z][A-Za-z0-9-]{0,63}\.ts)"
+    r"|components/[A-Z][A-Za-z0-9]{0,63}\.tsx|lib/[a-z][A-Za-z0-9-]{0,63}\.ts"
+    r"|guides/[a-z][a-z0-9-]{0,63}\.md|shots/[a-z][A-Za-z0-9]{1,31}\.tsx"
+    r"|assets/[a-z][A-Za-z0-9]{1,31}/(?:[A-Z][A-Za-z0-9]{0,63}\.tsx|[a-z][A-Za-z0-9-]{0,63}\.ts))"
 )
-MAX_FILES = 48
+MAX_FILES = 96
 MAX_FILE_BYTES = 64 * 1024
 MAX_TOTAL_BYTES = 512 * 1024
 # settings.json is data (the style's setting values), capped like package-files.ts maxSettingsBytes.

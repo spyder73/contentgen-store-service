@@ -33,7 +33,7 @@ VECTORS = json.loads((Path(__file__).parent / "fixtures" / "package-files-vector
 # final fix wave M11/N4: pin the vector file's own hash so a regeneration on just one side (store or
 # remotion) fails loudly here instead of the two copies silently drifting apart. The remotion copy
 # pins the same value (modal_bridge/tests/test_validator_types.py VECTORS_SHA256).
-VECTORS_SHA256 = "19e11500411dbcbe297c23b5e00bd153614e048df360fdf5a9ffbe0aeff1d768"
+VECTORS_SHA256 = "5587eccb75c9efec23b2cff5bfcd5d81a358286ee614fcc56279270987eb37d5"
 
 
 def test_the_vector_file_is_the_one_both_repos_pin():
@@ -120,6 +120,20 @@ def test_check_package_config_takes_the_settings_files_and_caps_settings_json():
         with pytest.raises(ValueError, match="invalid_package_config:files.path$"):
             cp.check_package_config({**CONFIG, "files": {**FILES, bad: "x"}})
 
+
+
+def test_a_style_package_takes_object_folders_shot_files_and_96_files():
+    # Contract C1 (draw-first): the same layout and cap the validator and the scene-video rows take.
+    files = {**FILES, **{path: "x" for path in ("assets/shelf/Shelf.tsx", "assets/shelf/cans.ts", "assets/shelf/CanRow.tsx",
+                                                 "shots/shelfScan.tsx", "guides/drawing.md", "guides/motion-2.md")}}
+    files.update({f"lib/f{i}.ts": "x" for i in range(96 - len(files))})
+    assert cp.MAX_FILES == 96 and len(files) == 96
+    cp.check_package_config({**CONFIG, "files": files})
+    with pytest.raises(ValueError, match="invalid_package_config:files.count$"):
+        cp.check_package_config({**CONFIG, "files": {**files, "guides/motion.md": "x"}})
+    for bad in ("assets/shelf/../x.tsx", "assets/shelf/sub/Shelf.tsx", "shots/shelf-scan.tsx", "guides/a/b.md"):
+        with pytest.raises(ValueError, match="invalid_package_config:files.path$"):
+            cp.check_package_config({**CONFIG, "files": {**FILES, bad: "x"}})
 
 def test_settings_json_cap_counts_bytes_not_characters():
     """Review M2: a multibyte settings.json can be under MAX_SETTINGS_BYTES characters but over it in

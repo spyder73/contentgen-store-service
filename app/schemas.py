@@ -1638,16 +1638,19 @@ class RoutineSpendReserve(BaseModel):
 
 SceneVideoStatus = Literal["draft", "voiced", "building", "built", "rendering", "ready", "failed"]
 SCENE_VIDEO_LIMIT = 500
-SCENE_FILES_MAX = 48
+SCENE_FILES_MAX = 96
 SCENE_FILE_MAX_BYTES = 64 * 1024
 SCENE_FILES_MAX_BYTES = 512 * 1024
 
 
-# Copied from remotion/modal_bridge/validator_types.py (PACKAGE_PATH_PATTERN): the paths a package may hold.
+# Copied from remotion/modal_bridge/validator_types.py (PACKAGE_PATH_PATTERN): the paths a package may hold,
+# with the draw-first layout (guide pages, shot files, object folders `assets/<name>/`; contract C1).
 SCENE_PATH_PATTERN = re.compile(
     r"(?:manifest\.ts|schema\.ts|Template\.tsx|validate\.ts|writing-guide\.md|settings\.ts|settings\.json"
     r"|fixtures/(?!constructor\.json\Z)[a-z0-9][a-z0-9-]{0,63}\.json"
-    r"|components/[A-Z][A-Za-z0-9]{0,63}\.tsx|lib/[a-z][A-Za-z0-9-]{0,63}\.ts)"
+    r"|components/[A-Z][A-Za-z0-9]{0,63}\.tsx|lib/[a-z][A-Za-z0-9-]{0,63}\.ts"
+    r"|guides/[a-z][a-z0-9-]{0,63}\.md|shots/[a-z][A-Za-z0-9]{1,31}\.tsx"
+    r"|assets/[a-z][A-Za-z0-9]{1,31}/(?:[A-Z][A-Za-z0-9]{0,63}\.tsx|[a-z][A-Za-z0-9-]{0,63}\.ts))"
 )
 SCENE_JSON_MAX_BYTES = 2 * 1024 * 1024
 

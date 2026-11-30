@@ -47,6 +47,61 @@
   "sha256": "ff9d938390abd1013aa84b46ac107b6b727f05a18d6c70cffc4fe08d83286dde"
  },
  {
+  "name": "draw-first-layout",
+  "files": [
+   [
+    "manifest.ts",
+    "export const manifest = {};\n"
+   ],
+   [
+    "schema.ts",
+    "export const schema = {};\n"
+   ],
+   [
+    "Template.tsx",
+    "export const Template = () => null;\n"
+   ],
+   [
+    "validate.ts",
+    "export const validate = () => [];\n"
+   ],
+   [
+    "writing-guide.md",
+    "# Guide\n"
+   ],
+   [
+    "fixtures/a.json",
+    "{}"
+   ],
+   [
+    "fixtures/b-edge.json",
+    "{}"
+   ],
+   [
+    "fixtures/c.json",
+    "{}"
+   ],
+   [
+    "assets/shelf/Shelf.tsx",
+    "x"
+   ],
+   [
+    "assets/shelf/cans.ts",
+    "y"
+   ],
+   [
+    "shots/shelfScan.tsx",
+    "z"
+   ],
+   [
+    "guides/drawing.md",
+    "w"
+   ]
+  ],
+  "issues": [],
+  "sha256": "47baa10a9d2b2ac7bdca3977e1ea16311f747275ccd3730f7d2b072239071ef2"
+ },
+ {
   "name": "sha-vector",
   "files": [
    [
@@ -1694,6 +1749,397 @@
   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
  },
  {
+  "name": "exactly-max-files",
+  "files": [
+   [
+    "manifest.ts",
+    "export const manifest = {};\n"
+   ],
+   [
+    "schema.ts",
+    "export const schema = {};\n"
+   ],
+   [
+    "Template.tsx",
+    "export const Template = () => null;\n"
+   ],
+   [
+    "validate.ts",
+    "export const validate = () => [];\n"
+   ],
+   [
+    "writing-guide.md",
+    "# Guide\n"
+   ],
+   [
+    "fixtures/a.json",
+    "{}"
+   ],
+   [
+    "fixtures/b-edge.json",
+    "{}"
+   ],
+   [
+    "fixtures/c.json",
+    "{}"
+   ],
+   [
+    "lib/f0.ts",
+    "x"
+   ],
+   [
+    "lib/f1.ts",
+    "x"
+   ],
+   [
+    "lib/f2.ts",
+    "x"
+   ],
+   [
+    "lib/f3.ts",
+    "x"
+   ],
+   [
+    "lib/f4.ts",
+    "x"
+   ],
+   [
+    "lib/f5.ts",
+    "x"
+   ],
+   [
+    "lib/f6.ts",
+    "x"
+   ],
+   [
+    "lib/f7.ts",
+    "x"
+   ],
+   [
+    "lib/f8.ts",
+    "x"
+   ],
+   [
+    "lib/f9.ts",
+    "x"
+   ],
+   [
+    "lib/f10.ts",
+    "x"
+   ],
+   [
+    "lib/f11.ts",
+    "x"
+   ],
+   [
+    "lib/f12.ts",
+    "x"
+   ],
+   [
+    "lib/f13.ts",
+    "x"
+   ],
+   [
+    "lib/f14.ts",
+    "x"
+   ],
+   [
+    "lib/f15.ts",
+    "x"
+   ],
+   [
+    "lib/f16.ts",
+    "x"
+   ],
+   [
+    "lib/f17.ts",
+    "x"
+   ],
+   [
+    "lib/f18.ts",
+    "x"
+   ],
+   [
+    "lib/f19.ts",
+    "x"
+   ],
+   [
+    "lib/f20.ts",
+    "x"
+   ],
+   [
+    "lib/f21.ts",
+    "x"
+   ],
+   [
+    "lib/f22.ts",
+    "x"
+   ],
+   [
+    "lib/f23.ts",
+    "x"
+   ],
+   [
+    "lib/f24.ts",
+    "x"
+   ],
+   [
+    "lib/f25.ts",
+    "x"
+   ],
+   [
+    "lib/f26.ts",
+    "x"
+   ],
+   [
+    "lib/f27.ts",
+    "x"
+   ],
+   [
+    "lib/f28.ts",
+    "x"
+   ],
+   [
+    "lib/f29.ts",
+    "x"
+   ],
+   [
+    "lib/f30.ts",
+    "x"
+   ],
+   [
+    "lib/f31.ts",
+    "x"
+   ],
+   [
+    "lib/f32.ts",
+    "x"
+   ],
+   [
+    "lib/f33.ts",
+    "x"
+   ],
+   [
+    "lib/f34.ts",
+    "x"
+   ],
+   [
+    "lib/f35.ts",
+    "x"
+   ],
+   [
+    "lib/f36.ts",
+    "x"
+   ],
+   [
+    "lib/f37.ts",
+    "x"
+   ],
+   [
+    "lib/f38.ts",
+    "x"
+   ],
+   [
+    "lib/f39.ts",
+    "x"
+   ],
+   [
+    "lib/f40.ts",
+    "x"
+   ],
+   [
+    "lib/f41.ts",
+    "x"
+   ],
+   [
+    "lib/f42.ts",
+    "x"
+   ],
+   [
+    "lib/f43.ts",
+    "x"
+   ],
+   [
+    "lib/f44.ts",
+    "x"
+   ],
+   [
+    "lib/f45.ts",
+    "x"
+   ],
+   [
+    "lib/f46.ts",
+    "x"
+   ],
+   [
+    "lib/f47.ts",
+    "x"
+   ],
+   [
+    "lib/f48.ts",
+    "x"
+   ],
+   [
+    "lib/f49.ts",
+    "x"
+   ],
+   [
+    "lib/f50.ts",
+    "x"
+   ],
+   [
+    "lib/f51.ts",
+    "x"
+   ],
+   [
+    "lib/f52.ts",
+    "x"
+   ],
+   [
+    "lib/f53.ts",
+    "x"
+   ],
+   [
+    "lib/f54.ts",
+    "x"
+   ],
+   [
+    "lib/f55.ts",
+    "x"
+   ],
+   [
+    "lib/f56.ts",
+    "x"
+   ],
+   [
+    "lib/f57.ts",
+    "x"
+   ],
+   [
+    "lib/f58.ts",
+    "x"
+   ],
+   [
+    "lib/f59.ts",
+    "x"
+   ],
+   [
+    "lib/f60.ts",
+    "x"
+   ],
+   [
+    "lib/f61.ts",
+    "x"
+   ],
+   [
+    "lib/f62.ts",
+    "x"
+   ],
+   [
+    "lib/f63.ts",
+    "x"
+   ],
+   [
+    "lib/f64.ts",
+    "x"
+   ],
+   [
+    "lib/f65.ts",
+    "x"
+   ],
+   [
+    "lib/f66.ts",
+    "x"
+   ],
+   [
+    "lib/f67.ts",
+    "x"
+   ],
+   [
+    "lib/f68.ts",
+    "x"
+   ],
+   [
+    "lib/f69.ts",
+    "x"
+   ],
+   [
+    "lib/f70.ts",
+    "x"
+   ],
+   [
+    "lib/f71.ts",
+    "x"
+   ],
+   [
+    "lib/f72.ts",
+    "x"
+   ],
+   [
+    "lib/f73.ts",
+    "x"
+   ],
+   [
+    "lib/f74.ts",
+    "x"
+   ],
+   [
+    "lib/f75.ts",
+    "x"
+   ],
+   [
+    "lib/f76.ts",
+    "x"
+   ],
+   [
+    "lib/f77.ts",
+    "x"
+   ],
+   [
+    "lib/f78.ts",
+    "x"
+   ],
+   [
+    "lib/f79.ts",
+    "x"
+   ],
+   [
+    "lib/f80.ts",
+    "x"
+   ],
+   [
+    "lib/f81.ts",
+    "x"
+   ],
+   [
+    "lib/f82.ts",
+    "x"
+   ],
+   [
+    "lib/f83.ts",
+    "x"
+   ],
+   [
+    "lib/f84.ts",
+    "x"
+   ],
+   [
+    "lib/f85.ts",
+    "x"
+   ],
+   [
+    "lib/f86.ts",
+    "x"
+   ],
+   [
+    "lib/f87.ts",
+    "x"
+   ]
+  ],
+  "issues": [],
+  "sha256": "de6d76b1155ed00b4001fb4d2c90cdc5d53efffc97451e5641076cb7b3bf5f16"
+ },
+ {
   "name": "too-many-files",
   "files": [
    [
@@ -1891,15 +2337,207 @@
    [
     "lib/f40.ts",
     "x"
+   ],
+   [
+    "lib/f41.ts",
+    "x"
+   ],
+   [
+    "lib/f42.ts",
+    "x"
+   ],
+   [
+    "lib/f43.ts",
+    "x"
+   ],
+   [
+    "lib/f44.ts",
+    "x"
+   ],
+   [
+    "lib/f45.ts",
+    "x"
+   ],
+   [
+    "lib/f46.ts",
+    "x"
+   ],
+   [
+    "lib/f47.ts",
+    "x"
+   ],
+   [
+    "lib/f48.ts",
+    "x"
+   ],
+   [
+    "lib/f49.ts",
+    "x"
+   ],
+   [
+    "lib/f50.ts",
+    "x"
+   ],
+   [
+    "lib/f51.ts",
+    "x"
+   ],
+   [
+    "lib/f52.ts",
+    "x"
+   ],
+   [
+    "lib/f53.ts",
+    "x"
+   ],
+   [
+    "lib/f54.ts",
+    "x"
+   ],
+   [
+    "lib/f55.ts",
+    "x"
+   ],
+   [
+    "lib/f56.ts",
+    "x"
+   ],
+   [
+    "lib/f57.ts",
+    "x"
+   ],
+   [
+    "lib/f58.ts",
+    "x"
+   ],
+   [
+    "lib/f59.ts",
+    "x"
+   ],
+   [
+    "lib/f60.ts",
+    "x"
+   ],
+   [
+    "lib/f61.ts",
+    "x"
+   ],
+   [
+    "lib/f62.ts",
+    "x"
+   ],
+   [
+    "lib/f63.ts",
+    "x"
+   ],
+   [
+    "lib/f64.ts",
+    "x"
+   ],
+   [
+    "lib/f65.ts",
+    "x"
+   ],
+   [
+    "lib/f66.ts",
+    "x"
+   ],
+   [
+    "lib/f67.ts",
+    "x"
+   ],
+   [
+    "lib/f68.ts",
+    "x"
+   ],
+   [
+    "lib/f69.ts",
+    "x"
+   ],
+   [
+    "lib/f70.ts",
+    "x"
+   ],
+   [
+    "lib/f71.ts",
+    "x"
+   ],
+   [
+    "lib/f72.ts",
+    "x"
+   ],
+   [
+    "lib/f73.ts",
+    "x"
+   ],
+   [
+    "lib/f74.ts",
+    "x"
+   ],
+   [
+    "lib/f75.ts",
+    "x"
+   ],
+   [
+    "lib/f76.ts",
+    "x"
+   ],
+   [
+    "lib/f77.ts",
+    "x"
+   ],
+   [
+    "lib/f78.ts",
+    "x"
+   ],
+   [
+    "lib/f79.ts",
+    "x"
+   ],
+   [
+    "lib/f80.ts",
+    "x"
+   ],
+   [
+    "lib/f81.ts",
+    "x"
+   ],
+   [
+    "lib/f82.ts",
+    "x"
+   ],
+   [
+    "lib/f83.ts",
+    "x"
+   ],
+   [
+    "lib/f84.ts",
+    "x"
+   ],
+   [
+    "lib/f85.ts",
+    "x"
+   ],
+   [
+    "lib/f86.ts",
+    "x"
+   ],
+   [
+    "lib/f87.ts",
+    "x"
+   ],
+   [
+    "lib/f88.ts",
+    "x"
    ]
   ],
   "issues": [
    {
     "file": "*",
-    "message": "more than 48 files"
+    "message": "more than 96 files"
    }
   ],
-  "sha256": "e5279b6b4bcf0e2fba8780c0a482f8c46745d5f7121707d0396311a679b9e3b0"
+  "sha256": "1ff298caee6f0d937ec03d8d1da24b152e7917507545082dbd2e97c0fd3c700b"
  },
  {
   "name": "total-too-large",
@@ -2531,6 +3169,486 @@
       "suffix": ""
      }
     }
+   ],
+   [
+    "lib/g48.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g49.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g50.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g51.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g52.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g53.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g54.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g55.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g56.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g57.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g58.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g59.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g60.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g61.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g62.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g63.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g64.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g65.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g66.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g67.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g68.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g69.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g70.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g71.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g72.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g73.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g74.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g75.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g76.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g77.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g78.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g79.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g80.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g81.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g82.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g83.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g84.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g85.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g86.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g87.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g88.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g89.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g90.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g91.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g92.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g93.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g94.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
+   ],
+   [
+    "lib/g95.ts",
+    {
+     "$gen": {
+      "repeat": "q",
+      "count": 12000,
+      "suffix": ""
+     }
+    }
    ]
   ],
   "issues": [
@@ -2568,14 +3686,14 @@
    },
    {
     "file": "*",
-    "message": "more than 48 files"
+    "message": "more than 96 files"
    },
    {
     "file": "*",
     "message": "package larger than 524288 bytes"
    }
   ],
-  "sha256": "cbefe0693286396f7b3f4f914feeb69c497fe31d0a8f9bc4b75a55351ab88803"
+  "sha256": "ccc63a21a781c4d6a74d35434e033a39e2984c34f1c357744404ba340e57a0f0"
  },
  {
   "name": "settings-files",
