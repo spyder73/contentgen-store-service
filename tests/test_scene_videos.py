@@ -100,8 +100,8 @@ def test_patch_moves_the_row_along_and_null_clears(env):
 
 def test_patch_validation(env):
     vid = _mk(env)["id"]
-    assert _patch(env, vid, files={f"fixtures/f{i}.json": "x" for i in range(49)}).status_code == 422
-    assert _patch(env, vid, files={f"fixtures/f{i}.json": "x" for i in range(48)}).status_code == 200
+    assert _patch(env, vid, files={f"fixtures/f{i}.json": "x" for i in range(97)}).status_code == 422
+    assert _patch(env, vid, files={f"fixtures/f{i}.json": "x" for i in range(96)}).status_code == 200
     assert _patch(env, vid, status="weird").status_code == 422
     assert _patch(env, vid, status=None).status_code == 422
     assert _patch(env, vid, user_id=USER_B).status_code == 422
@@ -111,6 +111,23 @@ def test_patch_validation(env):
     assert _patch(env, vid, files=nine).status_code == 422  # 576 KiB in all
     assert _patch(env, vid, files={f"fixtures/f{i}.json": "x" * (64 * 1024 - len(f"fixtures/f{i}.json")) for i in range(8)}).status_code == 200  # exactly 512 KiB
 
+
+
+# Contract C1 (draw-first): object folders, shot files and guide pages, up to 96 files.
+DRAW_FIRST_PATHS = ("assets/shelf/Shelf.tsx", "assets/shelf/cans.ts", "assets/shelf/CanRow.tsx", "assets/ab/Ab.tsx",
+                    "shots/shelfScan.tsx", "shots/ab.tsx", "guides/drawing.md", "guides/motion-2.md")
+
+
+def test_a_scene_video_keeps_object_folders_shot_files_and_96_files(env):
+    vid = _mk(env)["id"]
+    files = {path: "x" for path in DRAW_FIRST_PATHS}
+    files.update({f"lib/f{i}.ts": "x" for i in range(96 - len(files))})
+    r = _patch(env, vid, files=files)
+    assert r.status_code == 200, r.text
+    assert r.json()["files"] == files
+    assert _patch(env, vid, files={**files, "guides/motion.md": "x"}).status_code == 422  # 97 files
+    for bad in ("assets/shelf/../x.tsx", "assets/shelf/sub/Shelf.tsx", "shots/shelf-scan.tsx", "guides/a/b.md"):
+        assert _patch(env, vid, files={"manifest.ts": "x", bad: "x"}).status_code == 422, bad
 
 def test_the_501st_create_is_409(env):
     async def fill() -> None:
