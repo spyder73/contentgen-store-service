@@ -73,6 +73,13 @@ def test_a_watch_may_name_elevenlabs(env):
     assert _get(env, p["id"])["watches"][0]["vendor"] == "elevenlabs"
 
 
+def test_a_watch_may_name_nanogpt(env):
+    p = _new(env)
+    out = _patch(env, p["id"], watches=[_media("m1", vendor="nanogpt")])
+    assert out.status_code == 200, out.text
+    assert _get(env, p["id"])["watches"][0]["vendor"] == "nanogpt"
+
+
 def test_a_long_failure_is_cut_to_300_characters_never_refused(env):
     """The watches list is replaced whole: a refused end-of-job write would leave the job running."""
     p = _new(env)
