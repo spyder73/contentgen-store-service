@@ -1278,7 +1278,7 @@ class ProductionWatch(BaseModel):
     media_id: str = ""
     batch: str = ""
     what: Literal["", "video", "music"] = ""
-    vendor: Literal["", "runware", "vertexai", "suno", "elevenlabs", "nanogpt"] = ""
+    vendor: Literal["", "runware", "vertexai", "suno", "elevenlabs", "nanogpt", "openrouter"] = ""
     vendor_job_id: str = ""
     request_id: str = ""
     scene_key: str = ""
